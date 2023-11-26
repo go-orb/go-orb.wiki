@@ -1,8 +1,8 @@
-These are benchmark results from @jochumdev.
+These are our benchmark results:
 
 The first number on each result is the number of requests **x16** that went trough.
 
-## 2023-11-26
+## 2023-11-26 @jochumdev
 
 - **My workstation:**
   - OS: Arch GNU/Linux

@@ -25,7 +25,7 @@ The first number on each result is the number of requests **x16** that went trou
 
 - go version go1.21.4 linux/amd64
 
-### HTTP 5 cores (consul)
+### HTTP - 5 cores (consul)
 
 **Command:**
 ```

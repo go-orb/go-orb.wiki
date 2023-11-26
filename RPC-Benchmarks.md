@@ -8,7 +8,21 @@ The first number on each result is the number of requests X 16 that went trough.
 
 ## 2023-11-26
 
+### HTTP: GOMAXPROCS=4 (consul)
+
+**Command:**
+```
+GOMAXPROCS=4 go-task test.sh -- bench client/orb/transport/http
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16-4   	   5605	   200519 ns/op	 112901 B/op	   1601 allocs/op
+BenchmarkHTTPJSON16-4    	   5428	   212403 ns/op	 116435 B/op	   1665 allocs/op
+```
+
 ### HTTP (consul)
+
 **Command:**
 ```
 GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/http

@@ -1,4 +1,4 @@
-These are benchmark results from @jochumdev .
+These are benchmark results from @jochumdev.
 
 My workstation:
 - CPU: AMD Ryzen 5900X 12-Core @ 3.7 - 4.8GHz

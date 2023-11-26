@@ -1,14 +1,12 @@
 These are benchmark results from @jochumdev.
 
-They have been running with the very slow MDNS registry.
-
 My workstation:
 - CPU: AMD Ryzen 5900X 12-Core @ 3.7 - 4.8GHz
 - Memory: 32GiB DDR4-5200
 
 The first number on each result is the number of requests X 16 that went trough.
 
-## 2023-11-26
+## 2023-11-26 (MDNS registry)
 
 ### HTTP
 

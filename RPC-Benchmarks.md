@@ -8,6 +8,8 @@ The first number on each result is the number of requests X 16 that went trough.
 
 ## 2023-11-26
 
+- go version go1.21.4 linux/amd64
+
 ### HTTP: GOMAXPROCS=4 (consul)
 
 **Command:**

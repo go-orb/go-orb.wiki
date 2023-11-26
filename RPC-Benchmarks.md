@@ -25,17 +25,17 @@ The first number on each result is the number of requests **x16** that went trou
 
 - go version go1.21.4 linux/amd64
 
-### HTTP: GOMAXPROCS=4 (consul)
+### HTTP: GOMAXPROCS=5 (consul)
 
 **Command:**
 ```
-GOMAXPROCS=4 go-task test.sh -- bench client/orb/transport/http
+GOMAXPROCS=5 go-task test.sh -- bench client/orb/transport/http
 ```
 
 **Result:**
 ```
-BenchmarkHTTPProto16-4   	   5605	   200519 ns/op	 112901 B/op	   1601 allocs/op
-BenchmarkHTTPJSON16-4    	   5428	   212403 ns/op	 116435 B/op	   1665 allocs/op
+BenchmarkHTTPProto16-5   	   6348	   195249 ns/op	 112931 B/op	   1601 allocs/op
+BenchmarkHTTPJSON16-5    	   5906	   203930 ns/op	 116474 B/op	   1665 allocs/op
 ```
 
 ### HTTP (consul)

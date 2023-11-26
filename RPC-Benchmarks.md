@@ -12,45 +12,45 @@ The first number on each result is the number of requests X 16 that went trough.
 
 **Command:**
 ```
-go-task test.sh -- bench client/orb/transport/http
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/http
 ```
 
 **Result:**
 ```
-BenchmarkHTTPProto16 	   2932	   393708 ns/op	 113045 B/op	   1605 allocs/op
-BenchmarkHTTPJSON16  	   2900	   401063 ns/op	 116556 B/op	   1669 allocs/op
+BenchmarkHTTPProto16 	   3032	   356031 ns/op	 113046 B/op	   1605 allocs/op
+BenchmarkHTTPJSON16  	   2767	   383350 ns/op	 116562 B/op	   1669 allocs/op
 ```
 
 ### GRPC
 
 **Command:**
 ```
-go-task test.sh -- bench client/orb/transport/grpc
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/grpc
 ```
 
 **Result:**
 ```
-BenchmarkGRPC16 	   1905	   637344 ns/op	 126424 B/op	   2202 allocs/op
+BenchmarkGRPC16 	   1795	   575753 ns/op	 129311 B/op	   2299 allocs/op
 ```
 
 ### H2C
 
 **Command:**
 ```
-go-task test.sh -- bench client/orb/transport/h2c
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/h2c
 ```
 
 **Result:**
 ```
-BenchmarkH2CProto16 	   2427	   518109 ns/op	 120976 B/op	   1483 allocs/op
-BenchmarkH2CJSON16  	   1929	   605470 ns/op	 124701 B/op	   1547 allocs/op
+BenchmarkH2CProto16 	   2344	   514805 ns/op	 120968 B/op	   1483 allocs/op
+BenchmarkH2CJSON16  	   2016	   596679 ns/op	 124690 B/op	   1547 allocs/op
 ```
 
 ### HTTP3
 
 **Command:**
 ```
-go-task test.sh -- bench client/orb/transport/http3
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/http3
 ```
 
 **Result:**
@@ -64,11 +64,11 @@ BenchmarkHTTP3JSON16  	   1342	   843962 ns/op	 291766 B/op	   2584 allocs/op
 
 **Command:**
 ```
-go-task test.sh -- bench client/orb/transport/https
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/https
 ```
 
 **Result:**
 ```
-BenchmarkHTTPSProto16 	   2776	   407757 ns/op	 113662 B/op	   1624 allocs/op
-BenchmarkHTTPSJSON16  	   2628	   423619 ns/op	 117185 B/op	   1688 allocs/op
+BenchmarkHTTPSProto16 	   2715	   393956 ns/op	 113667 B/op	   1624 allocs/op
+BenchmarkHTTPSJSON16  	   2578	   417640 ns/op	 117191 B/op	   1688 allocs/op
 ```

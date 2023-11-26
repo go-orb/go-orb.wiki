@@ -6,7 +6,20 @@ My workstation:
 - CPU: AMD Ryzen 5900X 12-Core @ 3.7 - 4.8GHz
 - Memory: 32GiB DDR4-5200
 
-The first number on each result is the number of requests X 16 that went trough.
+**consul version:**
+```
+Consul v1.17.0
+Revision 4e3f428b
+Build Date 2023-11-03T14:56:56Z
+Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
+```
+
+**consul cmdline:**
+```
+./consul agent --bind=127.0.0.1 --data-dir=/tmp/consul2 --server --bootstrap-expect=1 --ui
+```
+
+The first number on each result is the number of requests **x16** that went trough.
 
 ## 2023-11-26
 

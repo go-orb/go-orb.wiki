@@ -6,9 +6,21 @@ My workstation:
 
 The first number on each result is the number of requests X 16 that went trough.
 
-## 2023-11-26 (MDNS registry)
+## 2023-11-26
 
-### HTTP
+### HTTP (consul)
+**Command:**
+```
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/http
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16 	   3213	   363423 ns/op	 113044 B/op	   1605 allocs/op
+BenchmarkHTTPJSON16  	   2880	   396696 ns/op	 116560 B/op	   1669 allocs/op
+```
+
+### HTTP (mdns)
 
 **Command:**
 ```
@@ -21,7 +33,7 @@ BenchmarkHTTPProto16 	   3032	   356031 ns/op	 113046 B/op	   1605 allocs/op
 BenchmarkHTTPJSON16  	   2767	   383350 ns/op	 116562 B/op	   1669 allocs/op
 ```
 
-### GRPC
+### GRPC (mdns)
 
 **Command:**
 ```
@@ -33,7 +45,7 @@ GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/grpc
 BenchmarkGRPC16 	   1795	   575753 ns/op	 129311 B/op	   2299 allocs/op
 ```
 
-### H2C
+### H2C (mdns)
 
 **Command:**
 ```
@@ -46,7 +58,7 @@ BenchmarkH2CProto16 	   2344	   514805 ns/op	 120968 B/op	   1483 allocs/op
 BenchmarkH2CJSON16  	   2016	   596679 ns/op	 124690 B/op	   1547 allocs/op
 ```
 
-### HTTP3
+### HTTP3 (mdns)
 
 **Command:**
 ```
@@ -59,8 +71,7 @@ BenchmarkHTTP3Proto16 	   1639	   705433 ns/op	 288439 B/op	   2472 allocs/op
 BenchmarkHTTP3JSON16  	   1342	   843962 ns/op	 291766 B/op	   2584 allocs/op
 ```
 
-### HTTPS
-
+### HTTPS (mdns)
 
 **Command:**
 ```

@@ -1,6 +1,6 @@
 These are benchmark results from @jochumdev.
 
-My workstation:
+**My workstation:**
 
 - OS: Arch GNU/Linux
 - CPU: AMD Ryzen 5900X 12-Core @ 3.7 - 4.8GHz

@@ -4,6 +4,32 @@ The first number on each result is the number of requests **x16** that went trou
 
 ## 2023-11-27 @jochumdev
 
+### HTTP-5+hertz server/client
+
+**Command:**
+```
+GOMAXPROCS=5 go-task test.sh -- bench client/orb/transport/hertzhttp
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16-5   	   6540	   155864 ns/op	  83034 B/op	   1473 allocs/op
+BenchmarkHTTPJSON16-5    	   6106	   165412 ns/op	  92863 B/op	   1569 allocs/op
+```
+
+### HTTP+hertz server/client
+
+**Command:**
+```
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/hertzhttp
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16 	   3193	   364264 ns/op	  82745 B/op	   1473 allocs/op
+BenchmarkHTTPJSON16  	   2638	   402658 ns/op	  92599 B/op	   1569 allocs/op
+```
+
 ### HTTP-5+hertz server+golang client
 
 **Command:**

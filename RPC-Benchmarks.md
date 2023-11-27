@@ -2,6 +2,48 @@ These are our benchmark results:
 
 The first number on each result is the number of requests **x16** that went trough.
 
+## 2023-11-27 @jochumdev
+
+### HTTP-5+hertz server+golang client
+
+**Command:**
+```
+GOMAXPROCS=5 go-task test.sh -- bench client/orb/transport/http
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16-5   	   5406	   197909 ns/op	 122941 B/op	   1745 allocs/op
+BenchmarkHTTPJSON16-5    	   5089	   206302 ns/op	 132469 B/op	   1985 allocs/op
+```
+
+
+### HTTP+hertz server+golang client
+
+**Command:**
+```
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/http
+```
+
+**Result:**
+```
+BenchmarkHTTPProto16 	   2665	   409583 ns/op	 123089 B/op	   1749 allocs/op
+BenchmarkHTTPJSON16  	   2605	   466727 ns/op	 132567 B/op	   1989 allocs/op
+```
+
+### H2C+hertz server+golang client
+
+**Command:**
+```
+GOMAXPROCS=1 go-task test.sh -- bench client/orb/transport/h2c
+```
+
+**Result:**
+```
+BenchmarkH2CProto16 	   2116	   554286 ns/op	 147385 B/op	   1644 allocs/op
+BenchmarkH2CJSON16  	   1810	   660931 ns/op	 156741 B/op	   1884 allocs/op
+```
+
 ## 2023-11-26 @jochumdev
 
 - **My workstation:**

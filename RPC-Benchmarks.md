@@ -1,6 +1,6 @@
-# [benchmarks/rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps)
+# Requests per Second
 
-The rps benchmark sends X bytes (default `1000`) to server which echoes it to the client.
+The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark sends X bytes (default `1000`) to server which echoes it to the client, it does that for 15 seconds.
 
 ## 2023-12-05 @jochumdev
 

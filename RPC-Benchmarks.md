@@ -11,24 +11,37 @@ The rps benchmark sends X bytes (default `1000`) to server which echoes it to th
 
 - go version go1.21.4 linux/amd64
 
-- cmd: go run . --transport hertzhttp
+- consul cmd:
+  ```
+  $ ./registry/consul/test/bin/linux_amd64/consul agent --bind=127.0.0.1 --data-dir=/tmp/consul --server --bootstrap-expect=1 --ui
+  ```
+
+- server cmd:
+  ```
+  $ cd benchmarks/rps/server; go generate; GOMAXPROCS=4 go run . --registry=consul
+  ```
+
+- client cmd: 
+  ```
+  $ cd benchmarks/rps/client; go generate; for i in "drpc" "grpc" "h2c" "http" "https" "http3"; do go run . --threads=12 --registry=consul --transport=$i 2>&1 | grep "Summary"; done
+
 
   ```
-  time=2023-12-03T09:51:31.732+01:00 level=INFO msg=Config bypass_registry=1 connections=256 duration=15 timeout=8 threads=24 transport=h2c package_size=1000 content_type=application/x-protobuf
-  time=2023-12-03T09:51:32.233+01:00 level=INFO msg="Using transport" transport=h2c
-  time=2023-12-03T09:51:32.233+01:00 level=INFO msg="Warming up..."
-  time=2023-12-03T09:51:47.234+01:00 level=INFO msg="Now running the benchmark"
-  time=2023-12-03T09:52:02.235+01:00 level=INFO msg="Sum results" reqsOk=468757 reqsError=0
-  ```
+
+
+- results:
+
+  - reqs = Number of requests done in 15 seconds using 1000 byte packages
+  - reqs wo/o hertz: Same as above but hertz commented out everywhere.
+
 
   | Transport | reqs      | reqs w/o hertz |
   | --------- | ---------:| --------------:|
-  | hertzhttp | 3.791.320 |              - |
-  | hertzh2c  | 3.776.005 |              - |
-  | drpc      | 2.009.485 |              - |
-  | grpc      | 1.678.491 |      1.856.984 |
-  | h2c       |   468.757 |        474.295 |
-  | http      |   504.178 |        512.270 |
-  | h2c       |   442.568 |        473.109 |
-  | https     | 1.897.435 |      1.940.082 |
-  | http3     |   698.213 |        704.568 |
+  | hertzhttp | 4.319.340 |              - |
+  | hertzh2c  |   946.851 |              - |
+  | drpc      | 2.124.218 |      1.999.886 |
+  | grpc      | 2.098.188 |      2.195.153 |
+  | h2c       | 1.810.498 |      1.170.675 |
+  | http      | 1.828.053 |      1.201.229 |
+  | https     | 1.688.699 |      1.118.347 |
+  | http3     |   727.034 |        688.720 |

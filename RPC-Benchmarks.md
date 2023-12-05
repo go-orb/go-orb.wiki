@@ -11,19 +11,6 @@ The rps benchmark sends X bytes (default `1000`) to server which echoes it to th
 
 - go version go1.21.4 linux/amd64
 
-- **consul version:**
-  ```
-  Consul v1.17.0
-  Revision 4e3f428b
-  Build Date 2023-11-03T14:56:56Z
-  Protocol 2 spoken by default, understands 2 to 3 (agent will automatically use protocol >2 when speaking to compatible agents)
-  ```
-
-- **consul cmdline:**
-  ```
-  ./consul agent --bind=127.0.0.1 --data-dir=/tmp/consul2 --server --bootstrap-expect=1 --ui
-  ```
-
 - cmd: go run . --transport hertzhttp
 
   ```

@@ -12,27 +12,34 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
 - go version go1.21.4 linux/amd64
 
 - consul cmd:
-  ```
-  $ ./registry/consul/test/bin/linux_amd64/consul agent --bind=127.0.0.1 --data-dir=/tmp/consul --server --bootstrap-expect=1 --ui
+  ```bash
+  ./registry/consul/test/bin/linux_amd64/consul agent --bind=127.0.0.1 --data-dir=/tmp/consul --server --bootstrap-expect=1 --ui
   ```
 
 - server cmd:
-  ```
-  $ cd benchmarks/rps/server; go generate; GOMAXPROCS=4 go run . --registry=consul
+  ```bash
+  cd benchmarks/rps/server; go generate; GOMAXPROCS=4 go run . --registry=consul
   ```
 
 - client cmd: 
-  ```
-  $ cd benchmarks/rps/client; go generate; for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do go run . --threads=12 --registry=consul --transport=$i 2>&1 | grep "Summary"; sleep 5; done
-
-
+  ```bash
+  cd benchmarks/rps/client; \
+  go generate; \
+  go build -ldflags="-s -w" .; \
+  for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do \
+    ./client --threads=12 --registry=consul --transport=$i 2>&1 | grep "Summary"; \
+    sleep 5; \
+  done
   ```
 
 
 - results:
 
-  - reqs = Number of requests done in 15 seconds using 1000 byte packages
-  - reqs wo/o hertz: Same as above but hertz commented out everywhere.
+  reqs: Number of requests done in 15 seconds using 1000 byte packages.
+
+  reqs wo/o hertz: Same as above but hertz commented out everywhere.
+
+  Except a few thousand (up to 10k) requests these numbers are stable here.
 
 
   | Transport | reqs      | reqs w/o hertz |

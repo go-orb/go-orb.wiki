@@ -23,7 +23,7 @@ The rps benchmark sends X bytes (default `1000`) to server which echoes it to th
 
 - client cmd: 
   ```
-  $ cd benchmarks/rps/client; go generate; for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do go run . --threads=12 --registry=consul --transport=$i 2>&1 | grep "Summary"; done
+  $ cd benchmarks/rps/client; go generate; for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do go run . --threads=12 --registry=consul --transport=$i 2>&1 | grep "Summary"; sleep 5; done
 
 
   ```

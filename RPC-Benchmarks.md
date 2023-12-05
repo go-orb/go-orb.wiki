@@ -36,13 +36,13 @@ The rps benchmark sends X bytes (default `1000`) to server which echoes it to th
   time=2023-12-03T09:52:02.235+01:00 level=INFO msg="Sum results" reqsOk=468757 reqsError=0
   ```
 
-  | Transport | reqs      |
-  | --------- | ---------:|
-  | hertzhttp | 3.791.320 |
-  | hertzh2c  | 3.776.005 |
-  | grpc      | 1.678.491 |
-  | h2c       |   468.757 |
-  | http      |   504.178 |
-  | h2c       |   442.568 |
-  | https     | 1.897.435 |
-  | http3     |   698.213 |
+  | Transport | reqs      | reqs w/o hertz |
+  | --------- | ---------:| --------------:|
+  | hertzhttp | 3.791.320 |              - |
+  | hertzh2c  | 3.776.005 |              - |
+  | grpc      | 1.678.491 |      1.856.984 |
+  | h2c       |   468.757 |        474.295 |
+  | http      |   504.178 |        512.270 |
+  | h2c       |   442.568 |        473.109 |
+  | https     | 1.897.435 |      1.940.082 |
+  | http3     |   698.213 |        704.568 |

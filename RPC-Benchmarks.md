@@ -32,6 +32,11 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
   done
   ```
 
+- wrk:
+  ```bash
+   cd benchmarks/rps; wrk -H 'Host: 127.0.0.1' -H 'Connection: keep-alive' --latency -d 15 -c 256 --timeout 8 -t 4 http://127.0.0.1:31002/echo.Echo/Echo -s wrk_1000bytes_post.lua -- 16 
+  ```
+
 
 - results:
 

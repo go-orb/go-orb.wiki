@@ -2,7 +2,7 @@
 
 The rps benchmark sends X bytes (default `1000`) to server which echoes it to the client.
 
-## 2023-12-03 @jochumdev
+## 2023-12-05 @jochumdev
 
 - **My workstation:**
   - OS: Arch GNU/Linux
@@ -25,6 +25,7 @@ The rps benchmark sends X bytes (default `1000`) to server which echoes it to th
   | --------- | ---------:| --------------:|
   | hertzhttp | 3.791.320 |              - |
   | hertzh2c  | 3.776.005 |              - |
+  | drpc      | 2.009.485 |              - |
   | grpc      | 1.678.491 |      1.856.984 |
   | h2c       |   468.757 |        474.295 |
   | http      |   504.178 |        512.270 |

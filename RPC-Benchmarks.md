@@ -1,10 +1,8 @@
-# benchmark results
-
-## [benchmarks/rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps)
+# [benchmarks/rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps)
 
 The rps benchmark sends X bytes (default `1000`) to server which echoes it to the client.
 
-### 2023-12-03 @jochumdev
+## 2023-12-03 @jochumdev
 
 - **My workstation:**
   - OS: Arch GNU/Linux

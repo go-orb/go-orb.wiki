@@ -2,6 +2,43 @@
 
 The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark sends X bytes (default `1000`) to server which echoes it to the client, it does that for 15 seconds.
 
+## 2024-08-09 @jochumdev
+
+- **My workstation:**
+  - OS: Arch GNU/Linux
+  - CPU: AMD Ryzen 5900X 12-Core @ 3.7 - 4.8GHz
+  - Memory: 32GiB DDR4-5200
+
+- go version go1.22.5 linux/amd64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/plugins/benchmarks/rps/cmd/orb-rps-server
+  GOMAXPROCS=4 ./orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/plugins/benchmarks/rps/cmd/orb-rps-client
+  for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do
+    orb-rps-client --threads=12 --transport=$i 2>&1 | grep "Summary"
+    sleep 5
+  done
+  ```
+
+- results:
+
+  | Transport | reqs      | 
+  | --------- | ---------:|
+  | hertzhttp | 3.666.399 |
+  | drpc      | 2.360.953 |
+  | grpc      | 1.575.307 |
+  | h2c       | 1.952.676 |
+  | http      | 1.927.007 |
+  | https     | 1.481.516 |
+  | http3     |   793.358 |
+  | hertzh2c  |   777.631 |
+
 ## 2023-12-05 @jochumdev
 
 - **My workstation:**
@@ -47,8 +84,8 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
   Except a few thousand (up to 10k) requests these numbers are stable here.
 
 
-  | Transport | reqs      | reqs w/o hertz |
-  | --------- | ---------:| --------------:|
+  | Transport | reqs      | 
+  | --------- | ---------:|
   | hertzhttp | 4.319.340 |              - |
   | hertzh2c  |   946.851 |              - |
   | drpc      | 2.124.218 |      1.999.886 |

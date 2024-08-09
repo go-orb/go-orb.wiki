@@ -84,8 +84,8 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
   Except a few thousand (up to 10k) requests these numbers are stable here.
 
 
-  | Transport | reqs      | 
-  | --------- | ---------:|
+  | Transport | reqs      |  w/o hertz     |
+  | --------- | ---------:| -------------: |
   | hertzhttp | 4.319.340 |              - |
   | hertzh2c  |   946.851 |              - |
   | drpc      | 2.124.218 |      1.999.886 |

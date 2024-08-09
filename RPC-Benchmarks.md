@@ -20,7 +20,7 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
 - client cmd: 
   ```bash
   go install github.com/go-orb/plugins/benchmarks/rps/cmd/orb-rps-client
-  for i in "hertzhttp" "herzth2c" "drpc" "grpc" "h2c" "http" "https" "http3"; do
+  for i in "hertzhttp" "drpc" "grpc" "h2c" "http" "https" "http3" "hertzh2c"; do
     orb-rps-client --threads=12 --transport=$i 2>&1 | grep "Summary"
     sleep 5
   done

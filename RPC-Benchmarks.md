@@ -28,16 +28,17 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
 
 - results:
 
-  | Transport | reqs      | 
-  | --------- | ---------:|
-  | hertzhttp | 3.666.399 |
-  | drpc      | 2.360.953 |
-  | grpc      | 1.575.307 |
-  | h2c       | 1.952.676 |
-  | http      | 1.927.007 |
-  | https     | 1.481.516 |
-  | http3     |   793.358 |
-  | hertzh2c  |   777.631 |
+  | Transport | reqs      |  w/o hertz     |
+  | --------- | ---------:| -------------: |
+  | hertzhttp | 3.666.399 |              - |
+  | drpc      | 2.360.953 | 2.456.236      |
+  | grpc      | 1.575.307 | 1.700.390      |
+  | h2c       | 1.952.676 |   883.479      |
+  | http      | 1.927.007 | 2.011.478      |
+  | https     | 1.481.516 | 1.247.329      |
+  | http3     |   793.358 |   731.002      |
+  | hertzh2c  |   777.631 |              - |
+
 
 ## 2023-12-05 @jochumdev
 

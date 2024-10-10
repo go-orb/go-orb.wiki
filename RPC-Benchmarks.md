@@ -13,13 +13,13 @@ The [rps](https://github.com/go-orb/plugins/tree/main/benchmarks#rps) benchmark 
 
 - server cmd:
   ```bash
-  go install github.com/go-orb/plugins/benchmarks/rps/cmd/orb-rps-server
-  GOMAXPROCS=4 ./orb-rps-server
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server
+  GOMAXPROCS=4 orb-rps-server
   ```
 
 - client cmd: 
   ```bash
-  go install github.com/go-orb/plugins/benchmarks/rps/cmd/orb-rps-client
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client
   for i in "hertzhttp" "drpc" "grpc" "h2c" "http" "https" "http3" "hertzh2c"; do
     orb-rps-client --threads=12 --transport=$i 2>&1 | grep "Summary"
     sleep 5

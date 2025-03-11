@@ -21,10 +21,48 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
   ```bash
   go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client
   for i in "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
+    orb-rps-client --package_size=32 --threads=12 --transport=$i 2>&1 | grep "Summary"
+    sleep 5
+  done
+  ```
+
+- results (32byte):
+
+  | Transport | Requests (OK) | Requests (Error) | QPS |
+  |-----------|--------------|-----------------|-----|
+  | drpc      | 2,459,713    | 0               | 40,995.22 |
+  | grpc      | 2,138,699    | 0               | 35,644.98 |
+  | grpcs     | 2,087,045    | 0               | 34,784.08 |
+  | h2c       | 2,479,144    | 0               | 41,319.07 |
+  | http      | 2,501,311    | 0               | 41,688.52 |
+  | https     | 126,422      | 0               | 2,107.03  |
+  | http3     | 911,757      | 0               | 15,195.95 |
+
+## 2025-03-11 @jochumdev - ARM64
+
+- **My VM:**
+  - OS: Debian 12
+  - CPU: ARM64 10-Core
+  - Memory: 16GiB
+
+- Go Version: go1.24.1 linux/arm64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server
+  GOMAXPROCS=4 orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client
+  for i in "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
     orb-rps-client --threads=12 --transport=$i 2>&1 | grep "Summary"
     sleep 5
   done
   ```
+
+- results (1000 byte):
 
   | Transport | Requests (OK) | Requests (Error) | QPS |
   |-----------|--------------|-----------------|-----|

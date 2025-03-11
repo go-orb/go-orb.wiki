@@ -2,6 +2,40 @@
 
 The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sends X bytes (default `1000`) to server which echoes it to the client, it does that for 15 seconds.
 
+## 2025-03-11 @jochumdev - ARM64
+
+- **My VM:**
+  - OS: Debian 12
+  - CPU: ARM64 10-Core
+  - Memory: 16GiB
+
+- Go Version: go1.24.1 linux/arm64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server
+  GOMAXPROCS=4 orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client
+  for i in "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
+    orb-rps-client --threads=12 --transport=$i 2>&1 | grep "Summary"
+    sleep 5
+  done
+  ```
+
+| Transport | Requests (OK) | Requests (Error) | QPS |
+|-----------|--------------|-----------------|-----|
+| drpc      | 473,619      | 0               | 31,574.60
+| grpc      | 503,722      | 0               | 33,581.47
+| grpcs     | 437,478      | 0               | 29,165.20
+| h2c       | 428,220      | 0               | 28,548.00
+| http      | 421,393      | 0               | 28,092.87
+| https     | 30,906       | 0               | 2,060.40 
+| http3     | 173,813      | 14              | 11,587.53
+
 ## 2024-08-09 @jochumdev
 
 - **My workstation:**

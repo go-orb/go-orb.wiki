@@ -2,6 +2,47 @@
 
 The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sends X bytes (default `1000`) to server which echoes it to the client, it does that for 15 seconds.
 
+Please note that HTTPx transports do not support Streaming.
+
+## 2025-03-27 @jochumdev - ARM64 4byte
+
+- **My VM:**
+  - OS: Debian 12
+  - CPU: ARM64 10-Core
+  - Memory: 16GiB
+
+- Go Orb: v0.3.0
+- Go Version: go1.24.1 linux/arm64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server@main
+  GOMAXPROCS=4 orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
+  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
+    orb-rps-client --package_size=4 --threads=6 --transport=$i 2>&1 | grep "Summary"
+    sleep 5
+  done
+  ```
+- results (4byte):
+
+  | Transport   | Requests (OK) | QPS           |
+  |-------------|---------------|---------------|
+  | unix+drpc   | 903,702       | 60,246.80     |
+  | unix+grpc   | 684,900       | 45,660.00     |
+  | http        | 680,124       | 45,341.60     |
+  | h2c         | 659,306       | 43,953.73     |
+  | drpc        | 640,625       | 42,708.33     |
+  | grpc        | 557,383       | 37,158.87     |
+  | grpcs       | 523,681       | 34,912.07     |
+  | unix+http   | 359,270       | 23,951.33     |
+  | http3       | 228,768       | 15,251.20     |
+  | https       | 72,379        | 4,825.27      |
+
 ## 2025-03-27 @jochumdev - ARM64 32byte
 
 - **My VM:**
@@ -22,7 +63,7 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
   ```bash
   go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
   for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
-    orb-rps-client --package_size=32 --threads=12 --transport=$i 2>&1 | grep "Summary"
+    orb-rps-client --package_size=32 --threads=6 --transport=$i 2>&1 | grep "Summary"
     sleep 5
   done
   ```
@@ -31,16 +72,16 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
 
   | Transport   | Requests (OK) | QPS           |
   |-------------|---------------|---------------|
-  | h2c         | 523,002       | 34,866.80     |
-  | http        | 366,727       | 24,448.47     |
-  | grpcs       | 328,754       | 21,916.93     |
-  | unix+drpc   | 264,536       | 17,635.73     |
-  | drpc        | 255,935       | 17,062.33     |
-  | unix+grpc   | 231,075       | 15,405.00     |
-  | grpc        | 224,400       | 14,960.00     |
-  | unix+http   | 182,058       | 12,137.20     |
-  | http3       | 123,040       | 8,202.67      |
-  | https       | 20,650        | 1,376.67      |
+  | unix+drpc   | 979,467       | 65,297.80     |
+  | http        | 725,383       | 48,358.87     |
+  | unix+grpc   | 698,929       | 46,595.27     |
+  | h2c         | 693,402       | 46,226.80     |
+  | drpc        | 684,378       | 45,625.20     |
+  | grpc        | 590,168       | 39,344.53     |
+  | grpcs       | 548,769       | 36,584.60     |
+  | unix+http   | 305,609       | 20,373.93     |
+  | http3       | 253,318       | 16,887.87     |
+  | https       | 67,253        | 4,483.53      |
 
 ## 2025-03-11 @jochumdev - ARM64 32byte
 

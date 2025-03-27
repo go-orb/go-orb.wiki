@@ -4,45 +4,6 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
 
 Please note that HTTPx transports do not support Streaming.
 
-## 2025-03-27 @jochumdev - ARM64 4byte
-
-- **My VM:**
-  - OS: Debian 12
-  - CPU: ARM64 10-Core
-  - Memory: 16GiB
-
-- Go Orb: v0.3.0
-- Go Version: go1.24.1 linux/arm64
-
-- server cmd:
-  ```bash
-  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server@main
-  GOMAXPROCS=4 orb-rps-server
-  ```
-
-- client cmd: 
-  ```bash
-  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
-  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
-    orb-rps-client --package_size=4 --threads=6 --transport=$i 2>&1 | grep "Summary"
-    sleep 5
-  done
-  ```
-- results (4byte):
-
-  | Transport   | Requests (OK) | QPS           |
-  |-------------|---------------|---------------|
-  | unix+drpc   | 903,702       | 60,246.80     |
-  | unix+grpc   | 684,900       | 45,660.00     |
-  | http        | 680,124       | 45,341.60     |
-  | h2c         | 659,306       | 43,953.73     |
-  | drpc        | 640,625       | 42,708.33     |
-  | grpc        | 557,383       | 37,158.87     |
-  | grpcs       | 523,681       | 34,912.07     |
-  | unix+http   | 359,270       | 23,951.33     |
-  | http3       | 228,768       | 15,251.20     |
-  | https       | 72,379        | 4,825.27      |
-
 ## 2025-03-27 @jochumdev - ARM64 32byte
 
 - **My VM:**

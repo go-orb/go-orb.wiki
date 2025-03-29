@@ -45,7 +45,7 @@ Please note that HTTPx transports do not support Streaming.
   | http3 | 306,128 | 20,408.53 | 12,537 | 31,247 |
   
   
-  You can clearly see the love HTTP/2 got from go1.24.
+  You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration.
 
 
 ## 2025-03-27 @jochumdev - ARM64 32byte

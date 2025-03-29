@@ -4,7 +4,7 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
 
 Please note that HTTPx transports do not support Streaming, yet.
 
-## 2025-03-29 @jochumdev - Workstation
+## 2025-03-29 @jochumdev - Workstation go1.24.1
 
 - **My VM:**
   - OS: Manjaro Linux - Linux archpro 6.12.17-1-MANJARO #1 SMP PREEMPT_DYNAMIC Thu, 27 Feb 2025 13:04:33 +0000 x86_64 GNU/Linux
@@ -136,7 +136,7 @@ Please note that HTTPx transports do not support Streaming, yet.
 | http3 | 986,728 | 65,781.87 | 31,087 | 37,317 | 
 
 
-## 2025-03-29 @jochumdev - ARM64 VM
+## 2025-03-29 @jochumdev - ARM64 VM go1.24.1
 
 - **My VM:**
   - OS: Debian 12
@@ -281,6 +281,48 @@ You can clearly see the love HTTP/2 got from go1.24 if you compare with previous
   | grpcs | 481,525 | 32,101.67 | 7,970 | 32,323 |
   | http3 | 227,208 | 15,147.20 | 16,880 | 34,565 |
 
+## 2025-03-29 @jochumdev - ARM64 VM go1.23.7
+
+- **My VM:**
+  - OS: Debian 12
+  - CPU: ARM64 10-Core
+  - Memory: 16GiB
+
+- Go Orb: v0.3.0
+- Go Version: go1.23.7 linux/arm64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server@main
+  GOMAXPROCS=4 orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
+  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
+    orb-rps-client --package_size=32 --threads=6 --transport=$i 2>&1 | grep "Summary"
+    sleep 5
+  done
+  ```
+
+### Results
+
+#### 32 bytes + 256 connections
+
+| Transport   | Requests (OK) | QPS           |
+|-------------|---------------|---------------|
+| unix+drpc   | 1,027,004     | 68,466.93     |
+| unix+grpc   | 675,512       | 45,034.13     |
+| drpc        | 763,070       | 50,871.33     |
+| grpc        | 568,040       | 37,869.33     |
+| grpcs       | 553,513       | 36,900.87     |
+| http        | 664,540       | 44,302.67     |
+| h2c         | 689,485       | 45,965.67     |
+| https       | 332,511       | 22,167.40     |
+| http3       | 258,564       | 17,237.60     |
+| unix+h2c    | 0             | 0             |
+
 ## 2025-03-27 @jochumdev - ARM64 VM
 
 - **My VM:**
@@ -306,7 +348,9 @@ You can clearly see the love HTTP/2 got from go1.24 if you compare with previous
   done
   ```
 
-- results (32byte):
+### Results
+
+#### 32 bytes + 256 connections
 
   | Transport   | Requests (OK) | QPS           |
   |-------------|---------------|---------------|

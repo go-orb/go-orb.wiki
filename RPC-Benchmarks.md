@@ -23,9 +23,9 @@ Please note that HTTPx transports do not support Streaming.
 - client cmd: 
   ```bash
   go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
-  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
-    orb-rps-client --package_size=32 --threads=6 --transport=$i 2>&1 | grep "Summary"
-    sleep 5
+  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "https" "http3"; do \
+    orb-rps-client --package_size=32 --threads=6 --transport=$i 2>&1 | grep "Summary"; \
+    sleep 5; \
   done
   ```
 
@@ -33,19 +33,17 @@ Please note that HTTPx transports do not support Streaming.
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
-  | unix+drpc | 956,698 | 63,779.87 | 4,011 | 16,923 |
-  | http | 780,982 | 52,065.47 | 4,915 | 21,064 |
-  | h2c | 758,074 | 50,538.27 | 5,060 | 22,012 |
-  | drpc | 736,812 | 49,120.80 | 5,208 | 21,590 |
-  | unix+grpc | 703,430 | 46,895.33 | 5,452 | 19,329 |
-  | https | 650,971 | 43,398.07 | 5,893 | 24,899 |
-  | grpc | 562,847 | 37,523.13 | 6,814 | 27,431 |
-  | grpcs | 553,521 | 36,901.40 | 6,932 | 27,489 |
-  | unix+h2c | 306,981 | 20,465.40 | 12,495 | 60,571 |
-  | http3 | 306,128 | 20,408.53 | 12,537 | 31,247 |
+  | unix+http | 979,596 | 65,306.40 | 3,917 | 17,557 |
+  | unix+drpc | 946,792 | 63,119.47 | 4,052 | 18,784 |
+  | unix+grpc | 730,984 | 48,732.27 | 5,251 | 18,219 |
+  | http | 743,917 | 49,594.47 | 5,154 | 23,333 |
+  | drpc | 656,259 | 43,750.60 | 5,841 | 25,190 |
+  | https | 619,716 | 41,314.40 | 6,185 | 27,237 |
+  | grpc | 575,381 | 38,358.73 | 6,671 | 23,251 |
+  | grpcs | 565,439 | 37,695.93 | 6,788 | 23,396 |
+  | http3 | 303,564 | 20,237.60 | 12,644 | 26,369 |
   
-  
-  You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration.
+  You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
 
 ## 2025-03-27 @jochumdev - ARM64 32byte

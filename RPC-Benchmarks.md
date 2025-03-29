@@ -11,7 +11,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   - CPU: AMD Ryzen 9 5900X 12-Core Processor
   - Memory: 64GiB
 
-- Go Orb: v0.3.0
+- Go Orb: v0.3.0-develop
 - Go Version: go1.24.1 linux/amd64
 
 - server cmd:
@@ -143,7 +143,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   - CPU: ARM64 10-Core
   - Memory: 16GiB
 
-- Go Orb: v0.3.0
+- Go Orb: v0.3.0-develop
 - Go Version: go1.24.1 linux/arm64
 
 - server cmd:

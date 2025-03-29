@@ -2,7 +2,7 @@
 
 The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sends X bytes to the server which echoes it back to the client, it does that for 15 seconds.
 
-Please note that HTTPx transports do not support Streaming.
+Please note that HTTPx transports do not support Streaming, yet.
 
 ## 2025-03-29 @jochumdev - ARM64 32byte
 

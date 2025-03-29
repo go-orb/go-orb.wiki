@@ -29,7 +29,13 @@ Please note that HTTPx transports do not support Streaming, yet.
   done
   ```
 
-- results (32 byte + 32 connections):
+### Results
+
+![20250329-rps-benchmarks](20250329-rps-benchmarks.png)
+
+You can clearly see the love HTTP/2 got from go1.24 if you compare with previous results. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
+
+#### 32 byte + 32 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -42,7 +48,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   | grpc | 362,956 | 24,197.07 | 1,321 | 5,113 |
   | grpcs | 316,871 | 21,124.73 | 1,513 | 6,002 |
 
-- results (32 byte + 64 connections):
+#### 32 byte + 64 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -56,7 +62,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   | grpcs | 374,977 | 24,998.47 | 2,558 | 9,822 |
   | http3 | 261,992 | 17,466.13 | 3,662 | 10,170 |
 
-- results (32 byte + 128 connections):
+#### 32 byte + 128 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -70,7 +76,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   | grpcs | 420,854 | 28,056.93 | 4,560 | 15,968 |
   | http3 | 294,697 | 19,646.47 | 6,509 | 16,898 |
 
-- results (32 byte + 256 connections):
+#### 32 byte + 256 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -83,10 +89,8 @@ Please note that HTTPx transports do not support Streaming, yet.
   | https | 637,439 | 42,495.93 | 6,017 | 26,573 |
   | grpcs | 528,264 | 35,217.60 | 7,262 | 25,054 |
   | http3 | 293,029 | 19,535.27 | 13,101 | 28,520 |
-  
-  You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
-- results (32 byte + 512 connections)
+#### 32 byte + 512 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -100,7 +104,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   | https | 644,230 | 42,948.67 | 11,909 | 43,616 |
   | http3 | 254,174 | 16,944.93 | 30,182 | 48,477 |
 
-- results (1000 byte + 256 connections):
+#### 1000 byte + 256 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|

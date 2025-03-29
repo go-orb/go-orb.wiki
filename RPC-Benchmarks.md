@@ -45,7 +45,7 @@ Please note that HTTPx transports do not support Streaming.
   
   You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
-- results (100byte):
+- results (1000byte):
 
   | Transport | Requests (OK) | QPS           | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|---------------|------------------|------------------|

@@ -4,7 +4,7 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
 
 Please note that HTTPx transports do not support Streaming.
 
-## 2025-03-29 @jochumdev - ARM64 32byte
+## 2025-03-29 @jochumdev - ARM64 VM
 
 - **My VM:**
   - OS: Debian 12
@@ -60,7 +60,7 @@ Please note that HTTPx transports do not support Streaming.
   | http3   | 231,715       | 15,447.67     | 16,567           | 32,242           |
 
 
-## 2025-03-27 @jochumdev - ARM64 32byte
+## 2025-03-27 @jochumdev - ARM64 VM
 
 - **My VM:**
   - OS: Debian 12
@@ -99,31 +99,6 @@ Please note that HTTPx transports do not support Streaming.
   | unix+http   | 305,609       | 20,373.93     |
   | http3       | 253,318       | 16,887.87     |
   | https       | 67,253        | 4,483.53      |
-
-## 2025-03-27 @jochumdev - ARM64 1000byte
-
-- **My VM:**
-  - OS: Debian 12
-  - CPU: ARM64 10-Core
-  - Memory: 16GiB
-
-- Go Orb: v0.3.0
-- Go Version: go1.24.1 linux/arm64
-
-- server cmd:
-  ```bash
-  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server@main
-  GOMAXPROCS=4 orb-rps-server
-  ```
-
-- client cmd: 
-  ```bash
-  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
-  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "h2c" "http" "https" "http3"; do
-    orb-rps-client --package_size=1000 --threads=6 --transport=$i 2>&1 | grep "Summary"
-    sleep 5
-  done
-  ```
 
 - results (1000byte):
 

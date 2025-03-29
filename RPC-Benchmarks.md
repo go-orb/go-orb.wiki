@@ -49,8 +49,8 @@ Please note that HTTPx transports do not support Streaming, yet.
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
-  | unix+http | 810,090 | 54,006.00 | 4,735 | 20,289 |
   | unix+drpc | 817,098 | 54,473.20 | 4,695 | 19,249 |
+  | unix+http | 810,090 | 54,006.00 | 4,735 | 20,289 |
   | unix+grpc | 663,708 | 44,247.20 | 5,781 | 23,677 |
   | http | 615,677 | 41,045.13 | 6,233 | 26,996 |
   | drpc | 535,819 | 35,721.27 | 7,162 | 28,886 |

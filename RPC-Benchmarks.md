@@ -29,17 +29,6 @@ Please note that HTTPx transports do not support Streaming.
   done
   ```
 
-time=2025-03-29T02:08:28.634+01:00 level=INFO msg=Summary requests_ok=1048968 requests_error=0 qps=69931.2 avg_latency_us=3658 p99_latency_us=15752 connections=256 duration_seconds=15 package_size=32 transport=unix+drpc
-time=2025-03-29T02:08:53.816+01:00 level=INFO msg=Summary requests_ok=716242 requests_error=0 qps=47749.46666666667 avg_latency_us=5360 p99_latency_us=19258 connections=256 duration_seconds=15 package_size=32 transport=unix+grpc
-time=2025-03-29T02:09:18.922+01:00 level=INFO msg=Summary requests_ok=279705 requests_error=0 qps=18647 avg_latency_us=13697 p99_latency_us=53671 connections=256 duration_seconds=15 package_size=32 transport=unix+http
-time=2025-03-29T02:09:44.837+01:00 level=INFO msg=Summary requests_ok=797125 requests_error=0 qps=53141.666666666664 avg_latency_us=4814 p99_latency_us=20860 connections=256 duration_seconds=15 package_size=32 transport=drpc
-time=2025-03-29T02:10:10.005+01:00 level=INFO msg=Summary requests_ok=589574 requests_error=0 qps=39304.933333333334 avg_latency_us=6510 p99_latency_us=26135 connections=256 duration_seconds=15 package_size=32 transport=grpc
-time=2025-03-29T02:10:35.172+01:00 level=INFO msg=Summary requests_ok=561675 requests_error=0 qps=37445 avg_latency_us=6832 p99_latency_us=26292 connections=256 duration_seconds=15 package_size=32 transport=grpcs
-time=2025-03-29T02:11:00.386+01:00 level=INFO msg=Summary requests_ok=778407 requests_error=0 qps=51893.8 avg_latency_us=4926 p99_latency_us=21807 connections=256 duration_seconds=15 package_size=32 transport=h2c
-time=2025-03-29T02:11:25.587+01:00 level=INFO msg=Summary requests_ok=727049 requests_error=0 qps=48469.933333333334 avg_latency_us=5277 p99_latency_us=22812 connections=256 duration_seconds=15 package_size=32 transport=http
-time=2025-03-29T02:11:50.698+01:00 level=INFO msg=Summary requests_ok=323888 requests_error=0 qps=21592.533333333333 avg_latency_us=11844 p99_latency_us=41414 connections=256 duration_seconds=15 package_size=32 transport=https
-time=2025-03-29T02:12:15.830+01:00 level=INFO msg=Summary requests_ok=313862 requests_error=0 qps=20924.133333333335 avg_latency_us=12230 p99_latency_us=29000 connections=256 duration_seconds=15 package_size=32 transport=http3
-
 - results (32byte):
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |

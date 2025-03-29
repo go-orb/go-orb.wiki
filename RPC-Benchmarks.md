@@ -2,7 +2,7 @@
 
 The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sends X bytes to the server which echoes it back to the client, it does that for 15 seconds.
 
-Please note that HTTPx transports do not support Streaming, yet.
+Please note that HTTPx transports do not support Streaming.
 
 ## 2025-03-29 @jochumdev - ARM64 32byte
 
@@ -44,6 +44,20 @@ Please note that HTTPx transports do not support Streaming, yet.
   | http3 | 303,564 | 20,237.60 | 12,644 | 26,369 |
   
   You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
+
+- results (100byte):
+
+  | Transport | Requests (OK) | QPS           | AVG Latency (μs) | P99 Latency (μs) |
+  |---------|---------------|---------------|------------------|------------------|
+  | unix+http | 751,131       | 50,075.40     | 5,108            | 21,659           |
+  | unix+drpc | 857,592       | 57,172.80     | 4,475            | 17,873           |
+  | unix+grpc | 641,329       | 42,755.27     | 5,981            | 23,798           |
+  | drpc    | 570,520       | 38,034.67     | 6,721            | 25,595           |
+  | grpc    | 562,727       | 37,515.13     | 6,817            | 27,822           |
+  | http    | 547,933       | 36,528.87     | 7,002            | 30,433           |
+  | https   | 517,623       | 34,508.20     | 7,412            | 31,418           |
+  | grpcs   | 506,525       | 33,768.33     | 7,576            | 32,312           |
+  | http3   | 231,715       | 15,447.67     | 16,567           | 32,242           |
 
 
 ## 2025-03-27 @jochumdev - ARM64 32byte

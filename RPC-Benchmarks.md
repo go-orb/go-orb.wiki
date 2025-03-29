@@ -4,6 +4,138 @@ The [rps](https://github.com/go-orb/examples/tree/main/benchmarks) benchmark sen
 
 Please note that HTTPx transports do not support Streaming, yet.
 
+## 2025-03-29 @jochumdev - Workstation
+
+- **My VM:**
+  - OS: Manjaro Linux - Linux archpro 6.12.17-1-MANJARO #1 SMP PREEMPT_DYNAMIC Thu, 27 Feb 2025 13:04:33 +0000 x86_64 GNU/Linux
+  - CPU: AMD Ryzen 9 5900X 12-Core Processor
+  - Memory: 64GiB
+
+- Go Orb: v0.3.0
+- Go Version: go1.24.1 linux/amd64
+
+- server cmd:
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-server@main
+  GOMAXPROCS=4 orb-rps-server
+  ```
+
+- client cmd: 
+  ```bash
+  go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
+  for c in "32" "64" "128" "256" "512" "1024" "2048"; do
+    for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "https" "http3"; do
+      orb-rps-client --package_size=32 --threads=6 --connections=$c --transport=$i 2>&1 | grep "Summary"; 
+      sleep 5; 
+    done;
+  done
+  ```
+
+### Results
+
+![20250329-workstation-rps-benchmarks-qps](20250329-workstation-rps-benchmarks-qps.png)
+![20250329-workstation-rps-benchmarks-latency](20250329-workstation-rps-benchmarks-latency.png)
+
+
+#### 32 bytes + 32 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,647,998 | 176,533.20 | 181 | 843 | 
+| unix+drpc | 2,701,075 | 180,071.67 | 177 | 660 | 
+| http | 2,111,470 | 140,764.67 | 227 | 980 | 
+| drpc | 1,795,472 | 119,698.13 | 267 | 844 | 
+| https | 1,890,796 | 126,053.07 | 253 | 1,058 | 
+| unix+grpc | 1,458,974 | 97,264.93 | 328 | 1,193 | 
+| grpc | 1,203,705 | 80,247.00 | 398 | 1,270 | 
+| grpcs | 1,143,911 | 76,260.73 | 419 | 1,343 | 
+| http3 | 1,019,131 | 67,942.07 | 470 | 1,061 |
+
+#### 32 bytes + 64 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,766,686 | 184,445.73 | 346 | 1,448 | 
+| unix+drpc | 2,745,892 | 183,059.47 | 349 | 1,320 | 
+| http | 2,185,338 | 145,689.20 | 439 | 1,761 | 
+| drpc | 1,813,490 | 120,899.33 | 529 | 1,748 | 
+| https | 1,958,183 | 130,545.53 | 490 | 1,957 | 
+| unix+grpc | 1,508,645 | 100,576.33 | 636 | 2,521 | 
+| grpc | 1,272,630 | 84,842.00 | 754 | 2,704 | 
+| grpcs | 1,209,589 | 80,639.27 | 793 | 2,893 | 
+| http3 | 1,130,213 | 75,347.53 | 849 | 1,899 |
+
+#### 32 bytes + 128 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) | 
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,878,827 | 191,921.80 | 666 | 2,646 | 
+| unix+drpc | 2,810,798 | 187,386.53 | 682 | 2,158 | 
+| http | 2,232,255 | 148,817.00 | 859 | 3,316 | 
+| drpc | 1,837,815 | 122,521.00 | 1,044 | 3,092 | 
+| https | 1,983,284 | 132,218.93 | 967 | 3,740 | 
+| unix+grpc | 1,599,918 | 106,661.20 | 1,199 | 3,780 | 
+| grpc | 1,351,764 | 90,117.60 | 1,419 | 4,114 | 
+| grpcs | 1,287,864 | 85,857.60 | 1,490 | 4,405 | 
+| http3 | 1,138,267 | 75,884.47 | 1,686 | 3,518 |
+
+#### 32 bytes + 256 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) | 
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,881,466 | 192,097.73 | 1,332 | 4,911 | 
+| unix+drpc | 3,087,602 | 205,840.13 | 1,243 | 3,526 | 
+| http | 2,319,439 | 154,629.27 | 1,655 | 5,750 | 
+| drpc | 1,986,147 | 132,409.80 | 1,932 | 5,283 | 
+| https | 2,027,987 | 135,199.13 | 1,892 | 6,499 | 
+| unix+grpc | 1,968,775 | 131,251.67 | 1,949 | 5,667 | 
+| grpc | 1,743,198 | 116,213.20 | 2,202 | 5,959 | 
+| grpcs | 1,705,883 | 113,725.53 | 2,250 | 6,175 | 
+| http3 | 1,107,533 | 73,835.53 | 3,466 | 6,642 |
+
+#### 32 bytes + 512 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,857,567 | 190,504.47 | 2,685 | 6,017 | 
+| unix+drpc | 3,033,733 | 202,248.87 | 2,530 | 5,114 | 
+| http | 2,335,632 | 155,708.80 | 3,287 | 9,342 | 
+| drpc | 1,977,604 | 131,840.27 | 3,882 | 7,460 | 
+| https | 1,997,903 | 133,193.53 | 3,842 | 10,547 | 
+| unix+grpc | 1,978,128 | 131,875.20 | 3,881 | 7,951 | 
+| grpc | 1,738,516 | 115,901.07 | 4,416 | 8,694 | 
+| grpcs | 1,707,466 | 113,831.07 | 4,496 | 9,028 | 
+| http3 | 1,089,418 | 72,627.87 | 7,046 | 10,296 |
+
+#### 32 bytes + 1024 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,737,402 | 182,493.47 | 5,609 | 9,664 | 
+| unix+drpc | 3,005,798 | 200,386.53 | 5,108 | 7,974 | 
+| http | 2,213,167 | 147,544.47 | 6,932 | 13,483 | 
+| drpc | 1,961,012 | 130,734.13 | 7,829 | 11,609 | 
+| https | 1,932,234 | 128,815.60 | 7,944 | 14,971 | 
+| unix+grpc | 1,942,380 | 129,492.00 | 7,904 | 12,658 | 
+| grpc | 1,762,537 | 117,502.47 | 8,711 | 13,448 | 
+| grpcs | 1,688,463 | 112,564.20 | 9,093 | 14,447 | 
+| http3 | 1,032,245 | 68,816.33 | 14,870 | 18,534 |
+
+#### 32 bytes + 2048 connections
+
+| Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+|-----------|---------------|-----|------------------|------------------| 
+| unix+http | 2,598,140 | 173,209.33 | 11,815 | 17,230 | 
+| unix+drpc | 2,949,200 | 196,613.33 | 10,410 | 14,607 | 
+| http | 2,079,809 | 138,653.93 | 14,754 | 23,605 | 
+| drpc | 1,933,507 | 128,900.47 | 15,876 | 20,422 | 
+| https | 1,849,748 | 123,316.53 | 16,597 | 25,758 | 
+| unix+grpc | 1,927,376 | 128,491.73 | 15,923 | 21,678 | 
+| grpc | 1,691,204 | 112,746.93 | 18,146 | 24,000 | 
+| grpcs | 1,679,425 | 111,961.67 | 18,279 | 24,556 | 
+| http3 | 986,728 | 65,781.87 | 31,087 | 37,317 | 
+
+
 ## 2025-03-29 @jochumdev - ARM64 VM
 
 - **My VM:**
@@ -23,9 +155,11 @@ Please note that HTTPx transports do not support Streaming, yet.
 - client cmd: 
   ```bash
   go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
-  for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "https" "http3"; do \
-    orb-rps-client --package_size=32 --threads=6 --transport=$i 2>&1 | grep "Summary"; \
-    sleep 5; \
+  for c in "32" "64" "128" "256" "512" "1024" "2048"; do
+    for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "https" "http3"; do
+      orb-rps-client --package_size=32 --threads=6 --connections=$c --transport=$i 2>&1 | grep "Summary"; 
+      sleep 5; 
+    done;
   done
   ```
 
@@ -36,7 +170,7 @@ Please note that HTTPx transports do not support Streaming, yet.
 
 You can clearly see the love HTTP/2 got from go1.24 if you compare with previous results. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
-#### 32 byte + 32 connections
+#### 32 bytes + 32 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|

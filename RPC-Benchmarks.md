@@ -29,7 +29,21 @@ Please note that HTTPx transports do not support Streaming, yet.
   done
   ```
 
-- results (32byte):
+- results (32 byte + 128 connections):
+
+  | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+  |---------|---------------|-----|------------------|------------------|
+  | unix+drpc | 905,688 | 60,379.20 | 2,118 | 9,002 |
+  | unix+http | 903,812 | 60,254.13 | 2,121 | 10,497 |
+  | http | 731,232 | 48,748.80 | 2,623 | 12,509 |
+  | https | 638,526 | 42,568.40 | 3,004 | 14,460 |
+  | unix+grpc | 542,513 | 36,167.53 | 3,536 | 14,013 |
+  | drpc | 589,943 | 39,329.53 | 3,252 | 13,249 |
+  | grpc | 443,075 | 29,538.33 | 4,330 | 15,320 |
+  | grpcs | 420,854 | 28,056.93 | 4,560 | 15,968 |
+  | http3 | 294,697 | 19,646.47 | 6,509 | 16,898 |
+
+- results (32 byte + 256 connections):
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -45,7 +59,21 @@ Please note that HTTPx transports do not support Streaming, yet.
   
   You can clearly see the love HTTP/2 got from go1.24. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
-- results (1000byte):
+- results (32 byte + 512 connections)
+
+  | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+  |---------|---------------|-----|------------------|------------------|
+  | unix+http | 934,871 | 62,324.73 | 8,210 | 21,943 |
+  | unix+drpc | 840,705 | 56,047.00 | 9,130 | 23,119 |
+  | unix+grpc | 604,744 | 40,316.27 | 12,686 | 30,168 |
+  | http | 759,301 | 50,620.07 | 10,110 | 38,069 |
+  | drpc | 537,459 | 35,830.60 | 14,280 | 33,640 |
+  | grpc | 527,089 | 35,139.27 | 14,561 | 33,071 |
+  | grpcs | 483,140 | 32,209.33 | 15,885 | 36,080 |
+  | https | 644,230 | 42,948.67 | 11,909 | 43,616 |
+  | http3 | 254,174 | 16,944.93 | 30,182 | 48,477 |
+
+- results (1000 byte + 256 connections):
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|

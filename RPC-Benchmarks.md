@@ -24,7 +24,7 @@ Please note that HTTPx transports do not support Streaming, yet.
   ```bash
   go install github.com/go-orb/examples/benchmarks/rps/cmd/orb-rps-client@main
   for c in "32" "64" "128" "256" "512" "1024" "2048"; do
-    for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "https" "http3"; do
+    for i in "unix+drpc" "unix+grpc" "unix+http" "drpc" "grpc" "grpcs" "http" "h2c" "https" "http3"; do
       orb-rps-client --package_size=32 --threads=6 --connections=$c --transport=$i 2>&1 | grep "Summary"; 
       sleep 5; 
     done;
@@ -310,18 +310,18 @@ You can clearly see the love HTTP/2 got from go1.24 if you compare with previous
 
 #### 32 bytes + 256 connections
 
-| Transport   | Requests (OK) | QPS           |
-|-------------|---------------|---------------|
-| unix+drpc   | 1,027,004     | 68,466.93     |
-| unix+grpc   | 675,512       | 45,034.13     |
-| drpc        | 763,070       | 50,871.33     |
-| grpc        | 568,040       | 37,869.33     |
-| grpcs       | 553,513       | 36,900.87     |
-| http        | 664,540       | 44,302.67     |
-| h2c         | 689,485       | 45,965.67     |
-| https       | 332,511       | 22,167.40     |
-| http3       | 258,564       | 17,237.60     |
-| unix+h2c    | 0             | 0             |
+  | Transport   | Requests (OK) | QPS           |
+  |-------------|---------------|---------------|
+  | unix+drpc   | 1,027,004     | 68,466.93     |
+  | unix+grpc   | 675,512       | 45,034.13     |
+  | drpc        | 763,070       | 50,871.33     |
+  | grpc        | 568,040       | 37,869.33     |
+  | grpcs       | 553,513       | 36,900.87     |
+  | http        | 664,540       | 44,302.67     |
+  | h2c         | 689,485       | 45,965.67     |
+  | https       | 332,511       | 22,167.40     |
+  | unix+http   | 304,766       | 20,317,74     |
+  | http3       | 258,564       | 17,237.60     |
 
 ## 2025-03-27 @jochumdev - ARM64 VM
 

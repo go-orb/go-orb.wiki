@@ -31,7 +31,8 @@ Please note that HTTPx transports do not support Streaming, yet.
 
 ### Results
 
-![20250329-rps-benchmarks](20250329-rps-benchmarks.png)
+![20250329-rps-benchmarks-qps](20250329-rps-benchmarks-qps.png)
+![20250329-rps-benchmarks-latency](20250329-rps-benchmarks-latency.png)
 
 You can clearly see the love HTTP/2 got from go1.24 if you compare with previous results. We disabled "golang.org/x/net/http2" in this iteration and added some love for unix+http.
 
@@ -104,7 +105,35 @@ You can clearly see the love HTTP/2 got from go1.24 if you compare with previous
   | https | 644,230 | 42,948.67 | 11,909 | 43,616 |
   | http3 | 254,174 | 16,944.93 | 30,182 | 48,477 |
 
-#### 1000 byte + 256 connections
+#### 32 byte + 1024 connections
+
+  | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+  |---------|---------------|-----|------------------|------------------|
+  | unix+http | 904,253 | 60,283.53 | 16,960 | 33,670 |
+  | unix+drpc | 861,357 | 57,423.80 | 17,818 | 32,765 |
+  | http | 746,287 | 49,752.47 | 20,538 | 51,427 |
+  | https | 698,832 | 46,588.80 | 21,944 | 57,446 |
+  | unix+grpc | 630,675 | 42,045.00 | 24,335 | 46,603 |
+  | drpc | 538,488 | 35,899.20 | 28,471 | 50,432 |
+  | grpc | 517,374 | 34,491.60 | 29,662 | 52,366 |
+  | grpcs | 502,474 | 33,498.27 | 30,526 | 52,995 |
+  | http3 | 272,590 | 18,172.67 | 56,228 | 76,388 |
+
+#### 32 bytes + 2048 connections
+
+  | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
+  |---------|---------------|-----|------------------|------------------|
+  | unix+drpc | 793,253 | 52,883.53 | 38,642 | 61,206 |
+  | unix+http | 877,596 | 58,506.40 | 34,933 | 56,095 |
+  | unix+grpc | 612,980 | 40,865.33 | 49,999 | 77,720 |
+  | drpc | 569,699 | 37,979.93 | 53,801 | 78,261 |
+  | grpc | 470,871 | 31,391.40 | 65,022 | 95,936 |
+  | grpcs | 413,222 | 27,515.13 | 73,212 | 101,921 |
+  | http | 688,265 | 45,884.33 | 44,506 | 80,405 |
+  | https | 677,359 | 45,157.27 | 45,205 | 82,281 |
+  | http3 | 257,162 | 17,144.13 | 118,854 | 143,303 |
+
+#### 1000 bytes + 256 connections
 
   | Transport | Requests (OK) | QPS | AVG Latency (μs) | P99 Latency (μs) |
   |---------|---------------|-----|------------------|------------------|
@@ -117,7 +146,6 @@ You can clearly see the love HTTP/2 got from go1.24 if you compare with previous
   | https | 529,241 | 35,282.73 | 7,250 | 31,570 |
   | grpcs | 481,525 | 32,101.67 | 7,970 | 32,323 |
   | http3 | 227,208 | 15,147.20 | 16,880 | 34,565 |
-
 
 ## 2025-03-27 @jochumdev - ARM64 VM
 
